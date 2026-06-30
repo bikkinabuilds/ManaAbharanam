@@ -14,12 +14,12 @@
   --white: #FFFFFF;
   --text-light: #DDDDDD;
 
-  /* "Tiro Telugu" sits in the stack as a fallback so Telugu glyphs
+  /* "Anek Telugu" sits in the stack as a fallback so Telugu glyphs
      (not present in Poppins/Cormorant) render elegantly everywhere. */
-  --font-head: "Cormorant Garamond", "Tiro Telugu", Georgia, serif;
-  --font-body: "Poppins", "Tiro Telugu", system-ui, -apple-system, sans-serif;
-  --font-telugu: "Tiro Telugu", serif;
-  --font-script: "Great Vibes", cursive;
+  --font-head: "Cormorant Garamond", "Anek Telugu", Georgia, serif;
+  --font-body: "Poppins", "Anek Telugu", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Anek Telugu", sans-serif;
+  --font-script: "Pinyon Script", cursive;
 
   --gold-gradient: linear-gradient(135deg, var(--gold-light), var(--gold));
   --purple-gradient: linear-gradient(135deg, var(--purple), var(--purple-accent));
@@ -132,21 +132,37 @@ img { max-width: 100%; display: block; }
   align-items: baseline;
   gap: 0.18em;
 }
-/* Telugu word — elegant Telugu serif */
+/* Telugu word — Anek Telugu, glossy 3D gold */
 .brand-telugu {
   font-family: var(--font-telugu);
-  font-weight: 400;
-}
-/* English word — luxury cursive script with gold gradient */
-.brand-name em.brand-script {
-  font-family: var(--font-script);
+  font-optical-sizing: auto;
+  font-weight: 700;
   font-style: normal;
-  font-size: 1.45em;
-  line-height: 1;
-  background: var(--gold-gradient);
+  font-variation-settings: "wdth" 100;
+  /* Vertical metallic gold gradient: light highlight on top, deep gold below */
+  background: linear-gradient(180deg, #FBE9A6 0%, var(--gold-light) 35%, var(--gold) 65%, #A67C12 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  /* Glossy edge + 3D depth */
+  -webkit-text-stroke: 0.6px rgba(255, 245, 210, 0.55);
+  filter: drop-shadow(0 1px 0 #7a5a10) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+/* English word — Pinyon Script, glossy 3D purple */
+.brand-name em.brand-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.6em;
+  line-height: 1;
+  /* Vertical purple gradient: bright accent on top, deep purple below */
+  background: linear-gradient(180deg, #C77DFF 0%, var(--purple-accent) 40%, var(--purple) 80%, #4B1380 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Soft light outline for glossy edge + layered 3D drop shadow */
+  -webkit-text-stroke: 0.5px rgba(229, 204, 255, 0.5);
+  filter: drop-shadow(0 1px 0 #3a0d63) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
 }
 
 .site-navbar .nav-link {
