@@ -5,15 +5,66 @@
 $(function () {
   "use strict";
 
-  /* ----- Brand entrance: arm hidden state now, play after load ----- */
+  /* ----- Load-time intro: brand sparkle, eyebrow, hero typewriter ----- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   document.body.classList.add("anim-ready");
-  $(window).on("load", function () {
+
+  function runIntro() {
+    if (document.body.classList.contains("is-loaded")) return;
     document.body.classList.add("is-loaded");
-  });
-  /* Fallback so the brand always reveals even if 'load' is delayed */
-  setTimeout(function () {
-    document.body.classList.add("is-loaded");
-  }, 1200);
+    startTypewriter();
+  }
+
+  function startTypewriter() {
+    var el = document.querySelector(".hero-title[data-typewriter]");
+    if (!el) return;
+
+    var lines = el.getAttribute("data-typewriter").split("|");
+
+    /* No-JS / reduced-motion: leave the static text untouched */
+    if (reduceMotion) return;
+
+    /* Reserve current height so layout doesn't jump while typing */
+    el.style.minHeight = el.offsetHeight + "px";
+
+    var caret = '<span class="type-caret"></span>';
+    el.innerHTML = caret;
+
+    var li = 0, ci = 0;
+    var typeSpeed = 55, linePause = 350;
+
+    function render(partial) {
+      var html = "";
+      for (var k = 0; k < li; k++) html += lines[k] + "<br>";
+      html += partial;
+      el.innerHTML = html + caret;
+    }
+
+    function tick() {
+      if (li >= lines.length) {
+        /* Typing complete — remove the blinking caret */
+        var c = el.querySelector(".type-caret");
+        if (c) c.remove();
+        return;
+      }
+      var line = lines[li];
+      if (ci <= line.length) {
+        render(line.substring(0, ci));
+        ci++;
+        setTimeout(tick, typeSpeed);
+      } else {
+        li++;
+        ci = 0;
+        setTimeout(tick, linePause);
+      }
+    }
+    tick();
+  }
+
+  $(window).on("load", runIntro);
+  /* Fallback so the intro always plays even if 'load' is delayed */
+  setTimeout(runIntro, 1200);
 
   /* ----- Navbar darken + back-to-top toggle on scroll ----- */
   var $nav = $("#mainNav");

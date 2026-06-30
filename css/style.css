@@ -256,6 +256,8 @@ img { max-width: 100%; display: block; }
 }
 
 .hero-eyebrow {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-body);
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -263,6 +265,12 @@ img { max-width: 100%; display: block; }
   color: var(--gold-light);
   margin-bottom: 1rem;
 }
+/* Eyebrow sparkles use the shared .spark style, placed around the text */
+.eyebrow-sparkles { inset: -45% -8% -45% -4%; }
+.spark-e1 { top: -10%; left: -2%;  width: 9px;  height: 9px; --spark-delay: 0.3s; }
+.spark-e2 { top: 70%;  left: 24%;  width: 7px;  height: 7px; --spark-delay: 0.7s; }
+.spark-e3 { top: -14%; right: 18%; width: 10px; height: 10px; --spark-delay: 0.5s; }
+.spark-e4 { top: 72%;  right: -2%; width: 8px;  height: 8px; --spark-delay: 0.95s; }
 .hero-title {
   font-size: clamp(2.6rem, 6vw, 4.5rem);
   line-height: 1.08;
@@ -712,6 +720,27 @@ img { max-width: 100%; display: block; }
   100% { left: 150%; opacity: 0; }
 }
 
+/* Hero eyebrow: twinkle reveal on load */
+.anim-ready .hero-eyebrow { opacity: 0; }
+.is-loaded .hero-eyebrow {
+  animation: brandIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Hero title: typewriter caret */
+.hero-title .type-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--gold-light);
+  box-shadow: 0 0 8px rgba(244, 208, 111, 0.8);
+  animation: caretBlink 0.8s step-end infinite;
+}
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
 /* Sparkles around the wordmark */
 .brand-sparkles {
   position: absolute;
@@ -748,8 +777,10 @@ img { max-width: 100%; display: block; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .whatsapp-float, .hero-frame { animation: none; }
   .btn::before { display: none; }
-  .anim-ready .navbar-brand .brand-name { opacity: 1; }
-  .is-loaded .navbar-brand .brand-name { animation: none; }
+  .anim-ready .navbar-brand .brand-name,
+  .anim-ready .hero-eyebrow { opacity: 1; }
+  .is-loaded .navbar-brand .brand-name,
+  .is-loaded .hero-eyebrow { animation: none; }
   .navbar-brand .brand-name::after,
   .spark { display: none; }
   html { scroll-behavior: auto; }
