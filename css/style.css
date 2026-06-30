@@ -32,7 +32,10 @@
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   background-color: var(--bg);
@@ -41,6 +44,18 @@ body {
   font-weight: 300;
   line-height: 1.7;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+/* Clip any in-section horizontal overflow (e.g. reveal slide-in transforms,
+   glows) so small screens never get a horizontal scrollbar. */
+.hero,
+.section,
+.cta-banner,
+.site-footer {
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -56,6 +71,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Buttons ---------- */
 .btn {
+  position: relative;
+  overflow: hidden;
   font-family: var(--font-body);
   font-weight: 500;
   letter-spacing: 0.4px;
@@ -63,6 +80,21 @@ img { max-width: 100%; display: block; }
   padding: 0.7rem 1.8rem;
   transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
 }
+/* Glossy light sweep on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.btn:hover::before { left: 130%; }
+.btn:active { transform: translateY(-1px) scale(0.98); }
 
 .btn:focus { box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.35); }
 
@@ -124,6 +156,7 @@ img { max-width: 100%; display: block; }
 }
 
 .brand-name {
+  position: relative;
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--white);
@@ -560,12 +593,43 @@ img { max-width: 100%; display: block; }
   animation: pulse 2.4s infinite;
   transition: transform var(--transition);
 }
-.whatsapp-float:hover { color: var(--white); transform: scale(1.08); }
+.whatsapp-float:hover { color: var(--white); transform: scale(1.1) rotate(8deg); }
 
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
   70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
   100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* ============================================================
+   BACK TO TOP BUTTON
+   ============================================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  z-index: 1040;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 50%;
+  background: rgba(31, 16, 48, 0.85);
+  backdrop-filter: blur(6px);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition), transform var(--transition), background var(--transition), color var(--transition);
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover {
+  background: var(--gold-gradient);
+  color: #2a1500;
+  transform: translateY(-3px);
 }
 
 /* ============================================================
@@ -575,15 +639,119 @@ img { max-width: 100%; display: block; }
   opacity: 0;
   transform: translateY(34px);
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) translateX(0) scale(1);
 }
+/* Directional variants */
+.reveal-left { transform: translateX(-44px); }
+.reveal-right { transform: translateX(44px); }
+.reveal-scale { transform: scale(0.92); }
+
+/* Hero entrance: soft float for the framed image */
+.hero-frame {
+  animation: floatY 6s ease-in-out infinite;
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Logo subtle glow pulse + hover spin */
+.brand-logo { transition: transform 0.6s var(--transition), box-shadow var(--transition); }
+.navbar-brand:hover .brand-logo {
+  transform: rotate(8deg) scale(1.06);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.6);
+}
+
+/* Feature icon playful hover */
+.feature-card:hover .feature-icon {
+  transform: translateY(-4px) rotate(-6deg) scale(1.06);
+  transition: transform var(--transition);
+}
+
+/* ============================================================
+   BRAND NAME ENTRANCE (jewellery sparkle + shine on load)
+   ============================================================ */
+/* Hidden state held only while JS is ready but not yet "loaded",
+   so there is no flash and no risk of staying hidden without JS. */
+.anim-ready .navbar-brand .brand-name { opacity: 0; }
+
+/* Word entrance: soft de-blur + rise + settle */
+.is-loaded .navbar-brand .brand-name {
+  animation: brandIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes brandIn {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.94); filter: blur(5px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* Diagonal jewellery "glint" sweeping once across the wordmark */
+.navbar-brand .brand-name::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -70%;
+  width: 45%;
+  height: 120%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.is-loaded .navbar-brand .brand-name::after {
+  animation: brandGlint 1.3s ease 0.75s 1;
+}
+@keyframes brandGlint {
+  0%   { left: -70%; opacity: 0; }
+  18%  { opacity: 1; }
+  100% { left: 150%; opacity: 0; }
+}
+
+/* Sparkles around the wordmark */
+.brand-sparkles {
+  position: absolute;
+  inset: -55% -10% -55% -6%;
+  pointer-events: none;
+  z-index: 2;
+}
+.spark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle at 50% 50%, #FFF7DF 0%, var(--gold-light) 45%, var(--gold) 100%);
+  /* 4-point star */
+  clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+  opacity: 0;
+  transform: scale(0) rotate(0deg);
+  filter: drop-shadow(0 0 5px rgba(244, 208, 111, 0.9));
+}
+.is-loaded .spark {
+  animation: twinkle 1.5s ease-in-out var(--spark-delay, 0s) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+/* Sparkle placement + sizes + timing */
+.spark-1 { top: 6%;  left: 2%;   --spark-delay: 0.25s; }
+.spark-2 { top: -8%; left: 26%;  width: 8px;  height: 8px; --spark-delay: 0.55s; }
+.spark-3 { top: 70%; left: 46%;  width: 9px;  height: 9px; --spark-delay: 0.85s; }
+.spark-4 { top: -6%; right: 6%;  width: 13px; height: 13px; --spark-delay: 0.4s; }
+.spark-5 { top: 72%; right: 14%; width: 7px;  height: 7px; --spark-delay: 1s; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .whatsapp-float { animation: none; }
+  .whatsapp-float, .hero-frame { animation: none; }
+  .btn::before { display: none; }
+  .anim-ready .navbar-brand .brand-name { opacity: 1; }
+  .is-loaded .navbar-brand .brand-name { animation: none; }
+  .navbar-brand .brand-name::after,
+  .spark { display: none; }
   html { scroll-behavior: auto; }
 }
 

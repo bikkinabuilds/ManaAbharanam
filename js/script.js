@@ -5,13 +5,31 @@
 $(function () {
   "use strict";
 
-  /* ----- Navbar: darken on scroll ----- */
+  /* ----- Brand entrance: arm hidden state now, play after load ----- */
+  document.body.classList.add("anim-ready");
+  $(window).on("load", function () {
+    document.body.classList.add("is-loaded");
+  });
+  /* Fallback so the brand always reveals even if 'load' is delayed */
+  setTimeout(function () {
+    document.body.classList.add("is-loaded");
+  }, 1200);
+
+  /* ----- Navbar darken + back-to-top toggle on scroll ----- */
   var $nav = $("#mainNav");
-  function handleNavScroll() {
-    $nav.toggleClass("scrolled", $(window).scrollTop() > 40);
+  var $toTop = $("#backToTop");
+  function handleScroll() {
+    var y = $(window).scrollTop();
+    $nav.toggleClass("scrolled", y > 40);
+    $toTop.toggleClass("show", y > 600);
   }
-  handleNavScroll();
-  $(window).on("scroll", handleNavScroll);
+  handleScroll();
+  $(window).on("scroll", handleScroll);
+
+  /* ----- Back to top click ----- */
+  $toTop.on("click", function () {
+    $("html, body").animate({ scrollTop: 0 }, 600);
+  });
 
   /* ----- Smooth scroll for in-page anchor links ----- */
   $('a[href^="#"]').on("click", function (e) {
@@ -29,8 +47,16 @@ $(function () {
     }
   });
 
-  /* ----- Fade-in on scroll (IntersectionObserver) ----- */
+  /* ----- Staggered fade-in on scroll (IntersectionObserver) ----- */
   var revealEls = document.querySelectorAll(".reveal");
+
+  /* Assign a small stagger delay to reveals sharing the same row/parent */
+  $(".row, .featured-gallery, .insta-grid").each(function () {
+    $(this.querySelectorAll(":scope > .reveal")).each(function (i) {
+      this.style.setProperty("--reveal-delay", (i % 4) * 0.1 + "s");
+    });
+  });
+
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(
       function (entries, obs) {

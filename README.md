@@ -42,8 +42,8 @@ vercel --prod   # production
 
 ## Before going live
 
-- Update the canonical / Open Graph / Twitter domain in `index.html` (currently `https://www.manaabharanam.com/`).
-- Replace the OG share image with a 1200×630 branded image.
+- Live domain is set to `https://mana-abharanam.vercel.app/` in the meta tags; update if you add a custom domain.
+- Update the contact email/phone in the footer.
 - Swap the Unsplash stock photos for real product photography.
 
 Designed and Developed by [itsmeramc](https://bikkina.vercel.app)
