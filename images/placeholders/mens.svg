@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Men's Collection">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F1030"/>
+      <stop offset="1" stop-color="#14061E"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4D06F"/>
+      <stop offset="1" stop-color="#D4AF37"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#7B2CBF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7B2CBF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect width="600" height="600" fill="url(#glow)"/>
+  <g transform="translate(300 270)" fill="none" stroke="url(#gold)" stroke-width="2.5" opacity="0.9">
+    <path d="M0,-46 C26,-30 26,6 0,26 C-26,6 -26,-30 0,-46 Z"/>
+    <path d="M0,-30 C40,-34 56,-2 44,18 C18,16 4,4 0,-30 Z"/>
+    <path d="M0,-30 C-40,-34 -56,-2 -44,18 C-18,16 -4,4 0,-30 Z"/>
+    <circle cx="0" cy="40" r="6" fill="url(#gold)" stroke="none"/>
+  </g>
+  <text x="50%" y="554" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="34" fill="#F4D06F" letter-spacing="1">Men's Collection</text>
+  <text x="50%" y="578" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="13" fill="#DDDDDD" letter-spacing="3" opacity="0.7">మన ABHARANAM</text>
+  <rect x="8" y="8" width="584" height="584" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.45" rx="14"/>
+</svg>
