@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.manaabharanam.com/sitemap.xml
+Sitemap: https://mana-abharanam.vercel.app/sitemap.xml
